@@ -266,11 +266,10 @@ export function StatusBar({
           data-slot="status-bar"
           data-style={settings.statusBarStyle}
           className={cn(
-            'border-border bg-card relative z-40 min-w-0 shrink-0 rounded-xl border px-2.5 pt-1.5 pb-3 max-md:mx-2.5 max-md:mt-1.5 sm:px-4 md:py-3',
+            'border-border bg-card relative z-40 min-w-0 shrink-0 rounded-xl border px-2.5 pt-2.5 pb-3 max-md:mx-2.5 max-md:mt-1.5 sm:px-4 md:py-3',
             className
           )}
         >
-          <legend className="ml-2.5 px-1 text-sm font-medium md:hidden">Статус</legend>
           <div className="flex flex-wrap items-center justify-between gap-2 max-md:pt-1 md:flex-row md:flex-nowrap">
             {/* Статус */}
             <div className="order-2 flex max-w-full min-w-0 items-center justify-center max-md:w-full md:order-1 md:ml-0 md:w-auto md:justify-start">
