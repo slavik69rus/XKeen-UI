@@ -406,7 +406,7 @@ export function StatusBar({
             </div>
 
             {/* Правая сторона */}
-            <div className="order-3 ml-auto flex w-full items-center justify-start gap-1.5 md:w-auto md:justify-end">
+            <div className="order-3 ml-auto flex w-full items-center justify-center gap-1.5 md:w-auto md:justify-end">
               {isConfigsLoading || !version ? (
                 <Skeleton className="h-9 w-35.75" />
               ) : (
