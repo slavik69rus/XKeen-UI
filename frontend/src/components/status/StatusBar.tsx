@@ -273,7 +273,7 @@ export function StatusBar({
           <legend className="ml-2.5 px-1 text-sm font-medium md:hidden">Статус</legend>
           <div className="flex flex-wrap items-center justify-between gap-2 max-md:pt-1 md:flex-row md:flex-nowrap">
             {/* Статус */}
-            <div className="order-1 flex max-w-full min-w-0 items-center justify-start md:order-1 md:ml-0 md:w-auto md:justify-start">
+            <div className="order-2 flex max-w-full min-w-0 items-center justify-center max-md:w-full md:order-1 md:ml-0 md:w-auto md:justify-start">
               <div
                 data-slot="service-status"
                 data-style={settings.statusBarStyle}
@@ -393,7 +393,7 @@ export function StatusBar({
             </div>
 
             {/* Логотип */}
-            <div className="order-2 mx-auto flex shrink-0 items-center justify-center md:absolute md:left-1/2 md:order-2 md:mx-0 md:ml-0 md:-translate-x-1/2">
+            <div className="order-1 mx-auto flex shrink-0 items-center justify-center max-md:w-full md:absolute md:left-1/2 md:order-2 md:mx-0 md:ml-0 md:-translate-x-1/2">
               <a
                 href="https://github.com/zxc-rv/XKeen-UI"
                 target="_blank"
