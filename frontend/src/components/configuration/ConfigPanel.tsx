@@ -731,10 +731,25 @@ export function ConfigPanel({
   const [xkeenCommandsOpen, setXkeenCommandsOpen] = useState(false)
   const [validationPopoverOpen, setValidationPopoverOpen] = useState(false)
   const mountProvidersModal = useLazyMount(isProvidersModalOpen)
-  const currentPanel = activePanel === 'log' ? (isMobile ? 'log' : 'config') : isMihomo ? activePanel : 'config'
+  const currentPanel =
+    activePanel === 'log'
+      ? isMobile
+        ? 'log'
+        : 'config'
+      : isMihomo || (isMobile && isCoreMihomo && (isPending || serviceStatus === 'loading'))
+        ? activePanel
+        : 'config'
   const isLogPanel = currentPanel === 'log'
   const showConfig = currentPanel === 'config'
   const mountConfig = showConfig || mountedPanels.has('config') || isEditorMounted
+  const previousStableStatus = useRef<string | null>(null)
+  useEffect(() => {
+    if (!isMobile || !isCoreMihomo || (serviceStatus !== 'running' && serviceStatus !== 'stopped')) return
+    const previous = previousStableStatus.current
+    previousStableStatus.current = serviceStatus
+    if (serviceStatus === 'stopped' && previous !== 'stopped') changePanel('log')
+    if (serviceStatus === 'running' && previous === 'stopped') changePanel('selectors')
+  }, [isMobile, isCoreMihomo, serviceStatus, changePanel])
   useEffect(() => {
     if (!isMobile && activePanel === 'log') changePanel('config')
   }, [isMobile, activePanel, changePanel])
