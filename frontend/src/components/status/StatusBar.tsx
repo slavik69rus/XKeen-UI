@@ -266,14 +266,13 @@ export function StatusBar({
           data-slot="status-bar"
           data-style={settings.statusBarStyle}
           className={cn(
-            'border-border bg-card relative z-40 min-w-0 shrink-0 rounded-xl border px-2.5 pt-1.5 pb-3 max-md:mx-2.5 max-md:mt-1.5 sm:px-4 md:py-3',
+            'border-border bg-card relative z-40 min-w-0 shrink-0 rounded-xl border px-2.5 pt-2.5 pb-3 max-md:mx-2.5 max-md:mt-1.5 sm:px-4 md:py-3',
             className
           )}
         >
-          <legend className="ml-2.5 px-1 text-sm font-medium md:hidden">Статус</legend>
           <div className="flex flex-wrap items-center justify-between gap-2 max-md:pt-1 md:flex-row md:flex-nowrap">
             {/* Статус */}
-            <div className="order-1 flex max-w-full min-w-0 items-center justify-start md:order-1 md:ml-0 md:w-auto md:justify-start">
+            <div className="order-2 flex max-w-full min-w-0 items-center justify-center max-md:w-full md:order-1 md:ml-0 md:w-auto md:justify-start">
               <div
                 data-slot="service-status"
                 data-style={settings.statusBarStyle}
@@ -393,7 +392,7 @@ export function StatusBar({
             </div>
 
             {/* Логотип */}
-            <div className="order-2 mx-auto flex shrink-0 items-center justify-center md:absolute md:left-1/2 md:order-2 md:mx-0 md:ml-0 md:-translate-x-1/2">
+            <div className="order-1 mx-auto flex shrink-0 items-center justify-center max-md:w-full md:absolute md:left-1/2 md:order-2 md:mx-0 md:ml-0 md:-translate-x-1/2">
               <a
                 href="https://github.com/zxc-rv/XKeen-UI"
                 target="_blank"
@@ -407,7 +406,7 @@ export function StatusBar({
             </div>
 
             {/* Правая сторона */}
-            <div className="order-3 ml-auto flex w-full items-center justify-start gap-1.5 md:w-auto md:justify-end">
+            <div className="order-3 ml-auto flex w-full items-center justify-center gap-1.5 md:w-auto md:justify-end">
               {isConfigsLoading || !version ? (
                 <Skeleton className="h-9 w-35.75" />
               ) : (
