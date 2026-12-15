@@ -32,6 +32,7 @@ import {
   syncClashApiPort,
   useAppActions,
   useCurrentCore,
+  useCoreRuntimeState,
   useModalContext,
   useSettings,
 } from './lib/store'
@@ -131,8 +132,9 @@ function AppContent({ onLogout }: { onLogout: () => void }) {
   const activeCore = useCurrentCore()
   const [subscriptionsOpen, setSubscriptionsOpen] = useState(false)
   const mountSubscriptions = useLazyMount(subscriptionsOpen)
-  const [logVisible, setLogVisible] = useState(false)
-  const handlePanelChange = useCallback((panel: PanelTab) => setLogVisible(panel === 'log'), [])
+  const { serviceStatus } = useCoreRuntimeState()
+  const [currentPanel, setCurrentPanel] = useState<PanelTab>('selectors')
+  const handlePanelChange = useCallback((panel: PanelTab) => setCurrentPanel(panel), [])
   const editorRef = useRef<CodeMirrorRef | null>(null)
   const configActionsRef = useRef<{ switchTab: (index: number) => void; getActiveIndex: () => number }>({
     switchTab: () => {},
@@ -699,7 +701,15 @@ function AppContent({ onLogout }: { onLogout: () => void }) {
               openModal('showUpdateModal')
             }}
             onLogout={logout}
-            className={logVisible ? undefined : 'max-md:hidden'}
+            className={
+              activeCore === 'mihomo'
+                ? currentPanel === 'selectors' || (currentPanel === 'log' && serviceStatus !== 'running')
+                  ? undefined
+                  : 'max-md:hidden'
+                : currentPanel === 'log'
+                  ? undefined
+                  : 'max-md:hidden'
+            }
           />
           <ConfigPanel
             editorRef={editorRef}
