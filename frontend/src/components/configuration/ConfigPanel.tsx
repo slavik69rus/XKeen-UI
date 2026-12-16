@@ -1584,7 +1584,7 @@ export function ConfigPanel({
             </div>
 
             {isMihomo && currentPanel === 'selectors' && (
-              <div className="ml-auto flex items-center gap-1.5">
+              <div className="ml-auto flex items-center gap-1.5 max-md:mx-auto">
                 <Button variant="outline" className="text-[13px]" onClick={() => openProvidersModal('proxies')}>
                   <IconBellKey data-icon="inline-start" />
                   Подписки
