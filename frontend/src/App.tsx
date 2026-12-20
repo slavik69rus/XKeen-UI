@@ -34,6 +34,7 @@ import {
   syncClashApiPort,
   useAppActions,
   useCurrentCore,
+  useCoreRuntimeState,
   useModalContext,
   useSettings,
 } from './lib/store'
@@ -133,16 +134,14 @@ function AppContent({ onLogout }: { onLogout: () => void }) {
   const activeCore = useCurrentCore()
   const [subscriptionsOpen, setSubscriptionsOpen] = useState(false)
   const mountSubscriptions = useLazyMount(subscriptionsOpen)
-  const [statusBarVisible, setStatusBarVisible] = useState(false)
-  const handlePanelChange = useCallback((panel: PanelTab) => {
-    const { currentCore, serviceStatus } = getAppState()
-    const { selectorsStatusBar } = useMobileNavStyle.getState()
-    setStatusBarVisible(
-      selectorsStatusBar && currentCore === 'mihomo'
-        ? panel === 'selectors' || (panel === 'config' && serviceStatus !== 'running')
-        : panel === 'log'
-    )
-  }, [])
+  const { serviceStatus } = useCoreRuntimeState()
+  const selectorsStatusBar = useMobileNavStyle((s) => s.selectorsStatusBar)
+  const [currentPanel, setCurrentPanel] = useState<PanelTab>('selectors')
+  const handlePanelChange = useCallback((panel: PanelTab) => setCurrentPanel(panel), [])
+  const statusBarVisible =
+    selectorsStatusBar && activeCore === 'mihomo'
+      ? currentPanel === 'selectors' || (currentPanel === 'config' && serviceStatus !== 'running')
+      : currentPanel === 'log'
   const editorRef = useRef<CodeMirrorRef | null>(null)
   const configActionsRef = useRef<{ switchTab: (index: number) => void; getActiveIndex: () => number; openConfig: () => void }>({
     switchTab: () => {},
