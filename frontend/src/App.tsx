@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { LoginForm } from './components/auth/Login'
 import type { CodeMirrorRef } from './components/configuration/CodeMirror'
+import { Snowfall } from './components/ui/snowfall'
+import { SnowBanner } from './components/ui/snow-banner'
 import { ConfigPanel, type PanelTab } from './components/configuration/ConfigPanel'
 import { ImportModal } from './components/modals/AddOutbound'
 import { CommentsWarningModal } from './components/modals/CommentsWarning'
@@ -33,6 +35,7 @@ import {
   syncClashApiPort,
   useAppActions,
   useCurrentCore,
+  useCoreRuntimeState,
   useModalContext,
   useSettings,
 } from './lib/store'
@@ -132,16 +135,14 @@ function AppContent({ onLogout }: { onLogout: () => void }) {
   const activeCore = useCurrentCore()
   const [subscriptionsOpen, setSubscriptionsOpen] = useState(false)
   const mountSubscriptions = useLazyMount(subscriptionsOpen)
-  const [statusBarVisible, setStatusBarVisible] = useState(false)
-  const handlePanelChange = useCallback((panel: PanelTab) => {
-    const { currentCore, serviceStatus } = getAppState()
-    const { selectorsStatusBar } = useMobileNavStyle.getState()
-    setStatusBarVisible(
-      selectorsStatusBar && currentCore === 'mihomo'
-        ? panel === 'selectors' || (panel === 'config' && serviceStatus !== 'running')
-        : panel === 'log'
-    )
-  }, [])
+  const { serviceStatus } = useCoreRuntimeState()
+  const selectorsStatusBar = useMobileNavStyle((s) => s.selectorsStatusBar)
+  const [currentPanel, setCurrentPanel] = useState<PanelTab>('selectors')
+  const handlePanelChange = useCallback((panel: PanelTab) => setCurrentPanel(panel), [])
+  const statusBarVisible =
+    selectorsStatusBar && activeCore === 'mihomo'
+      ? currentPanel === 'selectors' || (currentPanel === 'config' && serviceStatus !== 'running')
+      : currentPanel === 'log'
   const editorRef = useRef<CodeMirrorRef | null>(null)
   const configActionsRef = useRef<{ switchTab: (index: number) => void; getActiveIndex: () => number; openConfig: () => void }>({
     switchTab: () => {},
@@ -699,7 +700,9 @@ function AppContent({ onLogout }: { onLogout: () => void }) {
 
   return (
     <div className="app-viewport bg-muted dark:bg-background flex h-dvh flex-col overflow-hidden md:h-auto md:min-h-dvh md:overflow-visible">
+      <Snowfall />
       <div aria-hidden="true" className="status-bar-tint" />
+      <SnowBanner />
       <main className="flex min-h-0 flex-1 flex-col md:min-h-[auto]">
         <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col gap-2 pt-0 pb-0 md:min-h-[auto] md:gap-3 md:py-3 md:pr-[max(0.75rem,env(safe-area-inset-right))] md:pl-[max(0.75rem,env(safe-area-inset-left))]">
           <StatusBar
