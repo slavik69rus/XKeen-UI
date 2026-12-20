@@ -1,5 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { useMobileNavStyle } from '@/lib/mobile-nav-style'
+import { useSnow } from '@/lib/snow'
+import { Garland, SnowCap } from '@/components/ui/garland'
 import { ShineBorder } from '@/components/ui/shine-border'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
@@ -261,6 +263,7 @@ export function StatusBar({
   const coreVersion = coreVersions[currentCore]
   const selectorsStatusBar = useMobileNavStyle((s) => s.selectorsStatusBar)
   const isClassicMobileHeader = selectorsStatusBar && currentCore === 'mihomo'
+  const garland = useSnow((s) => s.garland)
 
   return (
     <>
@@ -271,9 +274,11 @@ export function StatusBar({
           className={cn(
             'border-border bg-card relative z-40 min-w-0 shrink-0 rounded-xl border px-2.5 max-md:mx-2.5 sm:px-4 md:py-3',
             isClassicMobileHeader ? 'py-2 max-md:mt-1' : 'pt-1.5 pb-3 max-md:mt-1.5',
+            garland && 'pt-5 md:pt-6',
             className
           )}
         >
+          {garland && <Garland />}
           <legend className={isClassicMobileHeader ? 'sr-only' : 'ml-2.5 px-1 text-sm font-medium md:hidden'}>Статус</legend>
           <div
             className={cn(
@@ -417,7 +422,7 @@ export function StatusBar({
                 href="https://github.com/zxc-rv/XKeen-UI"
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-md transition-opacity hover:opacity-85"
+                className="relative rounded-md transition-opacity hover:opacity-85"
               >
                 <span
                   className={cn(
@@ -427,6 +432,7 @@ export function StatusBar({
                 >
                   XKeen UI
                 </span>
+                {garland && <SnowCap />}
               </a>
             </div>
 
