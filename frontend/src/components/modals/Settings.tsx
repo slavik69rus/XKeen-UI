@@ -1,4 +1,5 @@
 import { useMobileNavStyle } from '@/lib/mobile-nav-style'
+import { useSnow } from '@/lib/snow'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { ClearIcon } from '@/components/ui/clear-icon'
@@ -857,6 +858,12 @@ export function SettingsModal() {
   const setLiquidGlass = useMobileNavStyle((s) => s.setLiquidGlass)
   const selectorsStatusBar = useMobileNavStyle((s) => s.selectorsStatusBar)
   const setSelectorsStatusBar = useMobileNavStyle((s) => s.setSelectorsStatusBar)
+  const snowEnabled = useSnow((s) => s.enabled)
+  const setSnowEnabled = useSnow((s) => s.setEnabled)
+  const garland = useSnow((s) => s.garland)
+  const setGarland = useSnow((s) => s.setGarland)
+  const banner = useSnow((s) => s.banner)
+  const setBanner = useSnow((s) => s.setBanner)
   const { state, dispatch, showToast } = useAppContext({ includeSettings: true })
   const { modals } = useModalContext()
   const { settings } = state
@@ -1402,6 +1409,30 @@ export function SettingsModal() {
                       onCheckedChange={setSelectorsStatusBar}
                       aria-label="Статус-бар"
                     />
+                  </Field>
+                  <Separator className="my-0" />
+                  <Field orientation="horizontal" className="px-0 py-3">
+                    <FieldContent>
+                      <FieldLabel htmlFor="snowfall">Снег</FieldLabel>
+                      <FieldDescription className="text-[13px]">Падающий снег поверх интерфейса. Отключается при включённом «уменьшении анимации»</FieldDescription>
+                    </FieldContent>
+                    <Switch id="snowfall" checked={snowEnabled} onCheckedChange={setSnowEnabled} aria-label="Снег" />
+                  </Field>
+                  <Separator className="my-0" />
+                  <Field orientation="horizontal" className="px-0 py-3">
+                    <FieldContent>
+                      <FieldLabel htmlFor="garland">Гирлянда</FieldLabel>
+                      <FieldDescription className="text-[13px]">Мигающая гирлянда по верху статус-бара и снежок под логотипом</FieldDescription>
+                    </FieldContent>
+                    <Switch id="garland" checked={garland} onCheckedChange={setGarland} aria-label="Гирлянда" />
+                  </Field>
+                  <Separator className="my-0" />
+                  <Field orientation="horizontal" className="px-0 py-3">
+                    <FieldContent>
+                      <FieldLabel htmlFor="snow-banner">Баннер</FieldLabel>
+                      <FieldDescription className="text-[13px]">Праздничная картинка в самом верху страницы (только на телефоне)</FieldDescription>
+                    </FieldContent>
+                    <Switch id="snow-banner" checked={banner} onCheckedChange={setBanner} aria-label="Баннер" />
                   </Field>
                 </FieldGroup>
                 <Separator className="my-2" />
