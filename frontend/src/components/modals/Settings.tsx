@@ -862,6 +862,8 @@ export function SettingsModal() {
   const setSnowEnabled = useSnow((s) => s.setEnabled)
   const garland = useSnow((s) => s.garland)
   const setGarland = useSnow((s) => s.setGarland)
+  const banner = useSnow((s) => s.banner)
+  const setBanner = useSnow((s) => s.setBanner)
   const { state, dispatch, showToast } = useAppContext({ includeSettings: true })
   const { modals } = useModalContext()
   const { settings } = state
@@ -1423,6 +1425,14 @@ export function SettingsModal() {
                       <FieldDescription className="text-[13px]">Мигающая гирлянда по верху статус-бара и снежок под логотипом</FieldDescription>
                     </FieldContent>
                     <Switch id="garland" checked={garland} onCheckedChange={setGarland} aria-label="Гирлянда" />
+                  </Field>
+                  <Separator className="my-0" />
+                  <Field orientation="horizontal" className="px-0 py-3">
+                    <FieldContent>
+                      <FieldLabel htmlFor="snow-banner">Баннер</FieldLabel>
+                      <FieldDescription className="text-[13px]">Праздничная картинка в самом верху страницы (только на телефоне)</FieldDescription>
+                    </FieldContent>
+                    <Switch id="snow-banner" checked={banner} onCheckedChange={setBanner} aria-label="Баннер" />
                   </Field>
                 </FieldGroup>
                 <Separator className="my-2" />
