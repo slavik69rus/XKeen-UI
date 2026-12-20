@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button'
+import snegurochkaImage from '@/assets/snegurochka.png'
 import { useMobileNavStyle } from '@/lib/mobile-nav-style'
 import { useSnow } from '@/lib/snow'
 import { Garland, SnowCap } from '@/components/ui/garland'
@@ -279,6 +280,19 @@ export function StatusBar({
           )}
         >
           {garland && <Garland />}
+          {/* Декоративная Снегурочка: только мобильная версия, не перехватывает нажатия. */}
+          {isMobile && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 right-0 z-10 h-24 w-20 overflow-hidden sm:h-28 sm:w-24"
+            >
+              <img
+                src={snegurochkaImage}
+                alt=""
+                className="h-full w-full object-contain object-top drop-shadow-[0_0_10px_rgba(96,165,250,0.45)]"
+              />
+            </div>
+          )}
           <legend className={isClassicMobileHeader ? 'sr-only' : 'ml-2.5 px-1 text-sm font-medium md:hidden'}>Статус</legend>
           <div
             className={cn(
