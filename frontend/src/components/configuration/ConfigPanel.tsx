@@ -737,6 +737,13 @@ export function ConfigPanel({
   const isLogPanel = currentPanel === 'log'
   const showConfig = currentPanel === 'config'
   const mountConfig = showConfig || mountedPanels.has('config') || isEditorMounted
+  const previousStableStatus = useRef<string | null>(null)
+  useEffect(() => {
+    if (serviceStatus !== 'running' && serviceStatus !== 'stopped') return
+    const previous = previousStableStatus.current
+    previousStableStatus.current = serviceStatus
+    if (isMobile && isCoreMihomo && serviceStatus === 'running' && previous === 'stopped') changePanel('selectors')
+  }, [isMobile, isCoreMihomo, serviceStatus, changePanel])
   useEffect(() => {
     if (!isMobile && activePanel === 'log') changePanel('config')
   }, [isMobile, activePanel, changePanel])
