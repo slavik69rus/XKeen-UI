@@ -860,6 +860,8 @@ export function SettingsModal() {
   const setSelectorsStatusBar = useMobileNavStyle((s) => s.setSelectorsStatusBar)
   const snowEnabled = useSnow((s) => s.enabled)
   const setSnowEnabled = useSnow((s) => s.setEnabled)
+  const garland = useSnow((s) => s.garland)
+  const setGarland = useSnow((s) => s.setGarland)
   const { state, dispatch, showToast } = useAppContext({ includeSettings: true })
   const { modals } = useModalContext()
   const { settings } = state
@@ -1413,6 +1415,14 @@ export function SettingsModal() {
                       <FieldDescription className="text-[13px]">Падающий снег поверх интерфейса. Отключается при включённом «уменьшении анимации»</FieldDescription>
                     </FieldContent>
                     <Switch id="snowfall" checked={snowEnabled} onCheckedChange={setSnowEnabled} aria-label="Снег" />
+                  </Field>
+                  <Separator className="my-0" />
+                  <Field orientation="horizontal" className="px-0 py-3">
+                    <FieldContent>
+                      <FieldLabel htmlFor="garland">Гирлянда</FieldLabel>
+                      <FieldDescription className="text-[13px]">Мигающая гирлянда по верху статус-бара и снежок под логотипом</FieldDescription>
+                    </FieldContent>
+                    <Switch id="garland" checked={garland} onCheckedChange={setGarland} aria-label="Гирлянда" />
                   </Field>
                 </FieldGroup>
                 <Separator className="my-2" />
