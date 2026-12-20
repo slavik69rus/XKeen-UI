@@ -698,9 +698,15 @@ export function ConfigPanel({
   const mountPanel = useCallback((panel: PanelTab) => {
     setMountedPanels((prev) => (prev.has(panel) ? prev : new Set([...prev, panel])))
   }, [])
+  const isMihomoRef = useRef(isMihomo)
+  const isMobileRef = useRef(isMobile)
+  isMihomoRef.current = isMihomo
+  isMobileRef.current = isMobile
   const changePanel = useCallback(
     (panel: PanelTab) => {
-      setActivePanel(panel)
+      // While Mihomo is not running the config view is shown regardless, so don't remember it
+      // as the chosen tab: after the service starts the user should land on selectors.
+      setActivePanel(panel === 'config' && isMobileRef.current && !isMihomoRef.current ? 'selectors' : panel)
       if (panel !== 'config') setConfigHistoryFile(null)
       mountPanel(panel)
     },
@@ -737,6 +743,13 @@ export function ConfigPanel({
   const isLogPanel = currentPanel === 'log'
   const showConfig = currentPanel === 'config'
   const mountConfig = showConfig || mountedPanels.has('config') || isEditorMounted
+  const previousStableStatus = useRef<string | null>(null)
+  useEffect(() => {
+    if (serviceStatus !== 'running' && serviceStatus !== 'stopped') return
+    const previous = previousStableStatus.current
+    previousStableStatus.current = serviceStatus
+    if (isMobile && isCoreMihomo && serviceStatus === 'running' && previous === 'stopped') changePanel('selectors')
+  }, [isMobile, isCoreMihomo, serviceStatus, changePanel])
   useEffect(() => {
     if (!isMobile && activePanel === 'log') changePanel('config')
   }, [isMobile, activePanel, changePanel])
@@ -1585,7 +1598,7 @@ export function ConfigPanel({
             </div>
 
             {isMihomo && currentPanel === 'selectors' && (
-              <div className="ml-auto flex items-center gap-1.5">
+              <div className="ml-auto flex items-center gap-1.5 max-md:mx-auto">
                 <Button variant="outline" className="text-[13px]" onClick={() => openProvidersModal('proxies')}>
                   <IconBellKey data-icon="inline-start" />
                   Подписки
