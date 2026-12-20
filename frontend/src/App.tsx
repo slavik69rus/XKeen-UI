@@ -6,6 +6,7 @@ import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { LoginForm } from './components/auth/Login'
 import type { CodeMirrorRef } from './components/configuration/CodeMirror'
 import { Snowfall } from './components/ui/snowfall'
+import { SnowBanner } from './components/ui/snow-banner'
 import { ConfigPanel, type PanelTab } from './components/configuration/ConfigPanel'
 import { ImportModal } from './components/modals/AddOutbound'
 import { CommentsWarningModal } from './components/modals/CommentsWarning'
@@ -701,6 +702,7 @@ function AppContent({ onLogout }: { onLogout: () => void }) {
     <div className="app-viewport bg-muted dark:bg-background flex h-dvh flex-col overflow-hidden md:h-auto md:min-h-dvh md:overflow-visible">
       <Snowfall />
       <div aria-hidden="true" className="status-bar-tint" />
+      <SnowBanner />
       <main className="flex min-h-0 flex-1 flex-col md:min-h-[auto]">
         <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-1 flex-col gap-2 pt-0 pb-0 md:min-h-[auto] md:gap-3 md:py-3 md:pr-[max(0.75rem,env(safe-area-inset-right))] md:pl-[max(0.75rem,env(safe-area-inset-left))]">
           <StatusBar
